@@ -6,6 +6,72 @@
      <title>thefacebook - a tribute to the social network</title>
      <meta name="description" content="A fan tribute to the 2010 film The Social Network. it open with a typing hacher terminal, then shows flippable character profile cards in aretro 2004 thefacebook style and an expandable timeline of the story. pale blue, like early facebook.">
      <link rel="stylesheet" href="style.css">
+     <style>
+       /* Keep the content column and section spacing consistent across browsers. */
+       *, *::before, *::after { box-sizing: border-box; }
+       .wrap {
+         display: flex;
+         flex-direction: column;
+         gap: 24px;
+         width: min(848px, calc(100% - 32px));
+         max-width: 848px;
+         margin: 24px auto;
+       }
+       .box { width: 100%; margin: 0; }
+       .box-body { padding: 16px; }
+       .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+       .person-item { display: grid; gap: 7px; min-width: 0; }
+       .person-card {
+         display: block;
+         width: 100%;
+         min-height: 216px;
+         padding: 12px 13px;
+         border: 1px solid #3b4b6b;
+         background: #1d273d;
+         color: #aebfe2;
+         text-align: left;
+         cursor: pointer;
+       }
+       .person-card:focus-visible { outline: 2px solid #9bbcff; outline-offset: 2px; }
+       .person-avatar {
+         display: grid;
+         place-items: center;
+         width: 74px;
+         height: 75px;
+         margin-bottom: 11px;
+         background: #3d5d9d;
+         color: #fff;
+         font-size: 28px;
+         font-weight: 700;
+       }
+       .person-name { display: block; margin-bottom: 3px; font-size: 15px; font-weight: 700; }
+       .person-meta { display: block; margin: 0 0 3px; font-size: 12px; line-height: 1.35; }
+       .person-poke { width: 100%; min-height: 31px; border: 0; background: #3d5d9d; color: #fff; cursor: pointer; }
+       .person-poke:hover { background: #4b6eaf; }
+       .tl { display: grid; gap: 10px; }
+       #toast {
+         position: fixed;
+         z-index: 20;
+         right: 16px;
+         bottom: 16px;
+         padding: 12px 16px;
+         border: 1px solid #3b4b6b;
+         background: #1d273d;
+         color: #fff;
+         opacity: 0;
+         visibility: hidden;
+         transition: opacity 180ms ease;
+       }
+       #toast.show { opacity: 1; visibility: visible; }
+       .ascii-footer { width: min(848px, calc(100% - 32px)); margin: 32px auto 24px; }
+       .topbar-inner { width: min(848px, calc(100% - 32px)); margin: 0 auto; }
+       @media (max-width: 560px) {
+         .wrap { width: calc(100% - 24px); gap: 16px; margin: 16px auto; }
+         .box-body { padding: 14px; }
+         .ascii-footer { width: calc(100% - 24px); }
+         .topbar-inner { width: calc(100% - 24px); }
+       }
+     </style>
      </head>
      <body class="is-booting">
 
@@ -32,7 +98,7 @@
             <section class="box" id="about">
                 <h2>welcome</h2>
                 <div class="box-body">
-                  <p> unofficial tribute to </strong>The Social Network<strong> (2010), the story of a dorm-room project at Harvard that became a multi-trillion dollar 
+                  <p> unofficial tribute to <strong>The Social Network</strong> (2010), the story of a dorm-room project at Harvard that became a multi-trillion dollar 
                     company, and of the friendships and lawsuits along the way. </p>
                   <p>directed by david fincher, written by aaron sorkin, scored by trent reznor and atticus ross. it won three academy awards:
                     adapted screenplay, original score and film editing.</p>
@@ -43,7 +109,38 @@
               <h2>people</h2>
               <div class="box-body">
                 <p class="hint">click a card to flip it. poke someone if you like.</p>
-              <div id="cards" class="cards"></div>
+              <div id="cards" class="cards">
+                <div class="person-item">
+                  <button class="person-card" type="button" aria-label="Mark Zuckerberg profile">
+                    <span class="person-avatar">MZ</span><strong class="person-name">Mark Zuckerberg</strong>
+                    <span class="person-meta">Played by Jesse Eisenberg</span><span class="person-meta">Harvard ’06</span>
+                  </button><button class="person-poke" type="button">Poke</button>
+                </div>
+                <div class="person-item">
+                  <button class="person-card" type="button" aria-label="Eduardo Saverin profile">
+                    <span class="person-avatar">ES</span><strong class="person-name">Eduardo Saverin</strong>
+                    <span class="person-meta">Played by Andrew Garfield</span><span class="person-meta">Harvard ’06</span>
+                  </button><button class="person-poke" type="button">Poke</button>
+                </div>
+                <div class="person-item">
+                  <button class="person-card" type="button" aria-label="Sean Parker profile">
+                    <span class="person-avatar">SP</span><strong class="person-name">Sean Parker</strong>
+                    <span class="person-meta">Played by Justin Timberlake</span><span class="person-meta">Napster alumni</span>
+                  </button><button class="person-poke" type="button">Poke</button>
+                </div>
+                <div class="person-item">
+                  <button class="person-card" type="button" aria-label="Cameron and Tyler Winklevoss profile">
+                    <span class="person-avatar">WT</span><strong class="person-name">Cameron &amp; Tyler Winklevoss</strong>
+                    <span class="person-meta">Played by Armie Hammer</span><span class="person-meta">Harvard ’04</span>
+                  </button><button class="person-poke" type="button">Poke</button>
+                </div>
+                <div class="person-item">
+                  <button class="person-card" type="button" aria-label="Erica Albright profile">
+                    <span class="person-avatar">EA</span><strong class="person-name">Erica Albright</strong>
+                    <span class="person-meta">Played by Rooney Mara</span><span class="person-meta">Boston University</span>
+                  </button><button class="person-poke" type="button">Poke</button>
+                </div>
+              </div>
               </div>
               </section>
 
@@ -68,7 +165,6 @@
 
         <section class="box" id="timeline">
             <h2>timeline</h2>
-            <div class="box" id="timeline">
                 <div class="box-body">
                     <p class="hint">scroll to follow the story. click an event for details.</p>
                     <ol id="tl" class="tl"></ol>
@@ -95,6 +191,78 @@
                    </div>
                    <div id="toast" role="status" aria-live="polite"></div>
                    <script src="script.js"></script>
+                   <script>
+                    // Keep the timeline visible even when the external script does not populate it.
+                    (() => {
+                      const timeline = document.getElementById('tl');
+                      if (!timeline || timeline.children.length) return;
+
+                      const events = [
+                        ['2003 · Facemash', 'Mark creates Facemash, a site that compares Harvard students.'],
+                        ['Thefacebook begins', 'Mark and Eduardo launch a social network for Harvard students.'],
+                        ['Expansion', 'The site grows beyond Harvard as more universities join.'],
+                        ['The lawsuit', 'Eduardo challenges Mark over his role and the company’s shares.'],
+                        ['The deposition', 'The story returns to the lawsuits as the founders’ relationships are examined.']
+                      ];
+
+                      events.forEach(([title, detail]) => {
+                        const item = document.createElement('li');
+                        const disclosure = document.createElement('details');
+                        const summary = document.createElement('summary');
+                        const text = document.createElement('p');
+                        summary.textContent = title;
+                        text.textContent = detail;
+                        disclosure.append(summary, text);
+                        item.appendChild(disclosure);
+                        timeline.appendChild(item);
+                      });
+                    })();
+
+                    (() => {
+                      const toast = document.getElementById('toast');
+                      if (!toast) return;
+                      let toastTimer;
+
+                      document.querySelectorAll('.person-poke').forEach(button => {
+                        button.addEventListener('click', () => {
+                          const name = button.closest('.person-item')?.querySelector('.person-name')?.textContent.trim();
+                          if (!name) return;
+                          toast.textContent = `You have poked ${name}.`;
+                          toast.classList.add('show');
+                          clearTimeout(toastTimer);
+                          toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+                        });
+                      });
+                    })();
+
+                    (() => {
+                      const intro = document.getElementById('intro');
+                      const typed = document.getElementById('typed');
+                      const skip = document.getElementById('skip');
+                      if (!intro || !typed || !skip) return;
+
+                      const message = 'Initializing thefacebook...\nConnecting to Harvard network...\nLoading profiles and timeline...\nWelcome.';
+                      let position = 0;
+                      let interval;
+                      let complete = false;
+                      function finish() {
+                        if (complete) return;
+                        complete = true;
+                        clearInterval(interval);
+                        document.body.classList.remove('is-booting');
+                        intro.hidden = true;
+                      }
+
+                      skip.addEventListener('click', finish);
+                      typed.textContent = '';
+                      interval = setInterval(() => {
+                        typed.textContent = message.slice(0, ++position);
+                        if (position >= message.length) {
+                          clearInterval(interval);
+                          setTimeout(finish, 500);
+                        }
+                      }, 28);
+                    })();
+                   </script>
      </body>
 </html>
-        
