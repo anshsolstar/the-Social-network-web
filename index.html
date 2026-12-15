@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+     <title>thefacebook - a tribute to the social network</title>
+     <meta name="description" content="A fan tribute to the 2010 film The Social Network. it open with a typing hacher terminal, then shows flippable character profile cards in aretro 2004 thefacebook style and an expandable timeline of the story. pale blue, like early facebook.">
+     <link rel="stylesheet" href="style.css">
+     </head>
+     <body class="is-booting">
+
+    <!-- INTRO full screen terminal-->
+     <section id="intro" aria-label=" terminal intro">
+        <pre id="ascii-bg" aria-hidden="true"></pre>
+        <div><span id="typed"></span><span class="cursor"></span></div>
+        <button id="skip" type="button">skip intro</button>
+        </section>
+
+        <!-- site hidden until the intro ends (see body.is-booting in style.css)-->
+         <div id="site">
+         <header class="topbar">
+            <div class="topbar-inner">
+                <h1 class="logo">[ thefacebook ]</h1>
+                <nav aria-label="sections">
+                <a href="#profiles">profiles</a>
+                <a href="#timeline">timeline</a>
+                </nav>
+            </div>
+         </header>
+
+         <main class="wrap">
+            <section class="box" id="about">
+                <h2>welcome</h2>
+                <div class="box-body">
+                  <p> unofficial tribute to </strong>The Social Network<strong> (2010), the story of a dorm-room project at Harvard that became a multi-trillion dollar 
+                    company, and of the friendships and lawsuits along the way. </p>
+                  <p>directed by david fincher, written by aaron sorkin, scored by trent reznor and atticus ross. it won three academy awards:
+                    adapted screenplay, original score and film editing.</p>
+                  </div>
+            </section>
+
+            <section class="box" id="profiles">
+              <h2>people</h2>
+              <div class="box-body">
+                <p class="hint">click a card to flip it. poke someone if you like.</p>
+              <div id="cards" class="cards"></div>
+              </div>
+              </section>
+
+              <section class="box" id="kirkland">
+                <h2>kirkland house terminal</h2>
+                <div class="box-body">
+                    <p class="hint">the script that started it all, in ASCII. press the buttom to run it.</p>
+                    <div class="term">
+                <pre class="term-art" id="term-art" role="img" aria-label="diagram: kirkland connects to the harvard network, which overloads">
+                    .-------------.
+                    | > facemash_ |
+                    | 01 10 01 11 |
+                    '-------------'
+                       /_______\
+
+                [KIRKLAND] ===> [HARVARD NET] ===> [OVERLOAD]</pre>
+                <pre class="term-log" id="term-log">&gt; ready. run the script to begin.</pre>
+                </div>
+                <button class="run-btn" id="run-facemash" type="button">run facemash script</button>
+            </div>
+        </section>
+
+        <section class="box" id="timeline">
+            <h2>timeline</h2>
+            <div class="box" id="timeline">
+                <div class="box-body">
+                    <p class="hint">scroll to follow the story. click an event for details.</p>
+                    <ol id="tl" class="tl"></ol>
+                    </div>
+                </section>
+                </main>
+
+                <footer class="ascii-footer">
+                    <div class="footer-left">
+                        <pre class="ascii-logo">
+                            ____             _       _   _   _      _                      _   
+                           / ___|  ___   ___(_) __ _| | | \ | | ___| |___      _____  _ __| | __
+                           \___ \ / _ \ / __| |/ _` | | |  \| |/ _ \ __\ \ /\ / / _ \| '__| |/ /
+                            ___) | (_) | (__| | (_| | | | |\  |  __/ |_ \ V  V / (_) | |  |   <
+                           |____/ \___/ \___|_|\__,_|_| |_| \_|\___|\__| \_/\_/ \___/|_|  |_|\_\
+                        </pre>
+                        <div class="footer-credits">
+                            <p>All rights are reserved by the movie director.</p>
+                            <p><strong>The Social Network</strong> (2010) &bull; Distributed by Columbia Pictures (Sony Pictures Releasing) &bull; Released October 1, 2010. </p>
+                            <p class="creator-tag">Made by Solstar.Ansh </p>
+                            </div>
+                        </div>
+                   </footer>
+                   </div>
+                   <div id="toast" role="status" aria-live="polite"></div>
+                   <script src="script.js"></script>
+     </body>
+</html>
+        
