@@ -192,6 +192,49 @@
                    <div id="toast" role="status" aria-live="polite"></div>
                    <script src="script.js"></script>
                    <script>
+                    // Keep the Kirkland terminal functional even if the external script
+                    // does not initialize its button.
+                    (() => {
+                      const originalButton = document.getElementById('run-facemash');
+                      const log = document.getElementById('term-log');
+                      if (!originalButton || !log) return;
+
+                      // Replace the button to prevent duplicate handlers from older scripts.
+                      const button = originalButton.cloneNode(true);
+                      originalButton.replaceWith(button);
+                      const output = [
+                        '> initializing facemash...',
+                        '> connecting to kirkland house network...',
+                        '> loading student profiles...',
+                        '> calculating matches...',
+                        '> traffic spike detected...',
+                        '> harvard network overloaded.',
+                        '> script complete.'
+                      ];
+                      let runId = 0;
+
+                      button.addEventListener('click', () => {
+                        const thisRun = ++runId;
+                        let line = 0;
+                        button.disabled = true;
+                        button.textContent = 'running...';
+                        log.textContent = '';
+
+                        const writeNextLine = () => {
+                          if (thisRun !== runId) return;
+                          log.textContent += `${line ? '\n' : ''}${output[line++]}`;
+                          if (line < output.length) {
+                            setTimeout(writeNextLine, 550);
+                          } else {
+                            button.disabled = false;
+                            button.textContent = 'run facemash script';
+                          }
+                        };
+
+                        writeNextLine();
+                      });
+                    })();
+
                     // Keep the timeline visible even when the external script does not populate it.
                     (() => {
                       const timeline = document.getElementById('tl');
