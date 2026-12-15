@@ -16,4 +16,4 @@
 <img width="1366" height="680" alt="image" src="https://github.com/user-attachments/assets/d718761d-466e-4e15-8910-413c5a834cfb" />
 
 ## 4. AI usage 
-after completing this project, I have tested the website, and the people section and timeline section are not working, so I have used Copilot to fix that. And some fix the code by myself that the website is not showing the timeline properly. After several troubleshoot's. It's now all good, and I have used AI less than 10-20% in this project. 
+after completing this project, I have tested the website, and the people section and timeline section are not working, so I have used Copilot to fix that. And some fix the code by myself that the website is not showing the timeline properly. After several troubleshoot's. It's now all good, and I have used AI less than 15-20% in this project. 
