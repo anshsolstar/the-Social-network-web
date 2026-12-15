@@ -1,0 +1,9 @@
+# The social network web 
+
+## 1. What is this project
+ this project is inspired by the Social Network movie And I am making this website because I like this movie very much And this is the most favorit movie I have seen so far in this genre.
+ This movie is a biography of Mark Zuckerberg and the lawsuits he has faced while building facebook company. And I'll bet you, in every half an hour, you will learn something meaningful that a normal movie can't teach you. It shows the real life reality of the world. And you might like Mark Zuckerberg more on his tactics, or you will dislike him for his cleverness. You will learn some life lessons from the movie. Some of like "never trust someone that fast", "Before taking actions think about it, Is it possible or not, or is it legal or not". Now I don't have to interrupt your movie experience by telling about more, so just watch it, and you will get to know.  
+
+## 2. Why am I making this
+ I'm making this project because I like this movie pretty much. And the combinations of Psychological drama, Workplace / startup, biographical, and entertainment was really epic. I'm making this as a project for a hack club event called [ticket.hackclub](https://tickets.hackclub.com/). You can check it out too, but I guess the time is very less to submit the projects, and I might not be able to get my project approval on time, but I'm trying to and I hope they will like my project.
+ And let me tell you guys the date, too. The ending date of this event is 17 / dec / 2026.
